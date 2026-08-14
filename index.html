@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <h1>ATTENDANCE ASSISTANT</h1>
+            <p class="subtitle">Smart Attendance Calculator</p>
+
+            <form id="attendanceForm">
+                <label for="total">Total Classes</label>
+                <input id="total" type="number" min="1" step="1" required>
+
+                <label for="attended">Attended Classes</label>
+                <input id="attended" type="number" min="0" step="1" required>
+
+                <label for="required">Required Attendance (%)</label>
+                <input id="required" type="number" min="0.01" max="100" step="0.01" value="75" required>
+
+                <div class="buttons">
+                    <button type="submit">CALCULATE</button>
+                    <button type="button" class="secondary" id="resetBtn">RESET</button>
+                </div>
+            </form>
+
+            <button class="planner-button" id="plannerBtn">SMART PLANNER</button>
+
+            <div id="result" class="result hidden">
+                <div id="status" class="status"></div>
+                <div id="resultText"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="plannerModal" class="modal hidden">
+        <div class="modal-card">
+            <button class="close" id="closePlanner" aria-label="Close">&times;</button>
+            <h2>SMART ATTENDANCE PLANNER</h2>
+            <p class="subtitle">Predict your future attendance</p>
+
+            <form id="plannerForm">
+                <label for="pTotal">Total Classes</label>
+                <input id="pTotal" type="number" min="1" step="1" required>
+
+                <label for="pAttended">Attended Classes</label>
+                <input id="pAttended" type="number" min="0" step="1" required>
+
+                <label for="pRequired">Required Attendance (%)</label>
+                <input id="pRequired" type="number" min="0.01" max="100" step="0.01" value="75" required>
+
+                <label for="upcoming">Upcoming Classes</label>
+                <input id="upcoming" type="number" min="0" step="1" required>
+
+                <label for="willAttend">Classes You Will Attend</label>
+                <input id="willAttend" type="number" min="0" step="1" required>
+
+                <button type="submit">PREDICT ATTENDANCE</button>
+            </form>
+
+            <div id="plannerResult" class="result hidden"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
